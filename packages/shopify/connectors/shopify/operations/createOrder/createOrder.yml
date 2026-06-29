@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.shopify.createOrder
+name: Shopify — Create order
+description: Create an order from a line_items array.
+script: connectors/shopify/operations/createOrder/createOrder.py
+input:
+  shopify_alias: { type: string, required: true, description: Shopify connector instance alias. }
+  order: { type: object, required: true, description: Order object (line_items, customer, email...). }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Created order. }
+ui:
+  mode: form
+  operation: createOrder
+  fields:
+    - { name: order, label: Order (JSON), type: code, language: json, required: true }

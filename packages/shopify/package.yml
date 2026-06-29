@@ -1,0 +1,6 @@
+name: shopify
+version: 1.0.0
+description: Shopify Admin API — products and orders (shop domain + Admin API access token).
+hidden: true
+dependencies:
+  - httpx

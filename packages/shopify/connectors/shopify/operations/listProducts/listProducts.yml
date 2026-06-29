@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.shopify.listProducts
+name: Shopify — List products
+description: List products (paginated).
+script: connectors/shopify/operations/listProducts/listProducts.py
+input:
+  shopify_alias: { type: string, required: true, description: Shopify connector instance alias. }
+  limit: { type: integer, required: false, default: 50, description: Max products (<=250). }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Response with a products array. }
+ui:
+  mode: form
+  operation: listProducts
+  fields:
+    - { name: limit, label: Limit, type: number, default: 50 }

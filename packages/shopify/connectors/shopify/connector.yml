@@ -1,0 +1,32 @@
+kind: connector
+id: common.connectors.shopify
+type: shopify
+name: Shopify
+description: Shopify Admin API — products and orders (shop domain + Admin API access token).
+icon: ShoppingBag
+fields:
+  shop_domain:
+    type: string
+    required: true
+    description: Shop domain (e.g. my-store.myshopify.com).
+    placeholder: "my-store.myshopify.com"
+  access_token:
+    type: string
+    required: true
+    secret: true
+    description: Admin API access token (shpat_...).
+  api_version:
+    type: string
+    required: false
+    default: "2024-04"
+    description: Admin API version.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/shopify/client.py
+operations:
+  - common.connectors.shopify.listProducts
+  - common.connectors.shopify.createOrder
+ui:
+  color: "#95bf47"
+  group: E-commerce
+  menu: Shopify
